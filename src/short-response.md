@@ -18,6 +18,7 @@ What are the core principles of encapsulation in object-oriented programming?
 ### Response 1
 
 Your response here...
+According to [Marcy GitBook](https://marcylabschool.gitbook.io/marcy-lab-school-docs/mod-2-oop/1-encapsulation-factories-and-closure), **encapsulation** is bundling **data** and **methods** that operate that data into a single **object**. Encapsulation also benefits us in allowing us to manipulate data predictably and consistently, while protecting it. It also allows us to refer to the **object** with the powerful tool `this`.
 
 ---
 
@@ -40,6 +41,9 @@ First, define what a **closure** is in your own words and then explain how this 
 ### Response 2
 
 Your response here...
+ **Closures** are when an inner **function** maintains references to variables in its surrounding **scope** or outer function. This is to allow for things like **data hiding**, and also increases our codes predictability and consistency. Closures allow us to associate data with functions that operate on that data. So they allow us to protect data while predictably and consistently manipulate that data within the scope of an outer function.
+
+ This example is a **closure** because `multiplyNumsBy` returns a **array method** that has a **callback function**, which also accesses one of the **parameters**, `multiplier` of `multiplyNumsBy`.
 
 ---
 
@@ -54,7 +58,7 @@ const makeAnimal = (name, species, sound) => {
   const animal = {
     name: name,
     species: species,
-    makeNoise: () => {
+    makeNoise() {
       console.log(`${this.name} the ${this.species} says ${sound}`)
     }
   }
@@ -77,3 +81,7 @@ Finally, update the code snippet above to fix it.
 ### Response 3
 
 Your response here...
+
+The `this` keyword is a powerful tool that allows us to refer to the object it is being referred from. We can likely think of it as programming with context.
+
+The `makeNoise` method is not working properly in terms of using the `this` keyword on the `name` and `species` properties and instead returning `undefined` because the method is an **arrow function** instead of a **function expression** which would have `animal` as their **surrounding scope** instead of `makeAnimal` like the arrow function does.
